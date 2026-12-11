@@ -1,0 +1,19 @@
+﻿<Window x:Class="MaterialAccounting08.Views.StockOperationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Складская операция" Height="300" Width="440" WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize" Background="#F3F5F8">
+    <Grid Margin="22">
+        <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <StackPanel>
+            <TextBlock x:Name="HeaderText" Text="Операция с остатком" FontSize="22" FontWeight="Bold" Margin="0,0,0,18"/>
+            <TextBlock Text="Материал"/><ComboBox x:Name="MaterialBox" DisplayMemberPath="Title" SelectedValuePath="ID" Margin="0,4,0,12" Padding="6"/>
+            <TextBlock Text="Количество"/><TextBox x:Name="AmountBox" Margin="0,4,0,12" Padding="7"/>
+            <TextBlock x:Name="HintText" Foreground="#667788" Text="Поступление увеличивает остаток, расход уменьшает его."/>
+        </StackPanel>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Отмена" Width="100" Padding="8" Margin="0,0,8,0" IsCancel="True"/>
+            <Button Content="Выполнить" Width="120" Padding="8" IsDefault="True" Click="Save_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
